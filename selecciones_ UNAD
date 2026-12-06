@@ -1,0 +1,96 @@
+
+"""
+Nombre del programa: Promoción de menú de restaurante - Fase 5
+Estudiante: KEINER JOSE DOMINGUEZ REQUENA
+Curso: Fundamentos de Programación (213022) - UNAD
+Fecha: 6 de diciembre de 2026
+Descripción: Un restaurante gestiona su menú en una matriz con el formato
+             [Nombre del producto, Categoría, Precio base]. El programa aplica
+             un 15 % de descuento a los productos que pertenecen a la categoría
+             objetivo y cuyo precio base supera un umbral establecido. Si no se
+             cumplen ambas condiciones, se mantiene el precio base.
+"""
+ 
+# ======================================================
+# Constantes de la promoción
+# ======================================================
+CATEGORIA_OBJETIVO = "Platos fuertes"   # Categoría que recibe la promoción
+UMBRAL_PRECIO = 20000                   # Precio base mínimo (exclusivo) para aplicar el descuento
+PORCENTAJE_DESCUENTO = 0.15             # 15 % de descuento
+ 
+ 
+# ======================================================
+# Función: Calcular precio final de un producto
+# ======================================================
+def calcular_precio_final(categoria, precio_base):
+    """Retorna el precio final de un producto.
+ 
+    Aplica el 15 % de descuento solo si la categoría es la categoría objetivo
+    y el precio base es mayor que el umbral. En otro caso retorna el precio base.
+    """
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        return precio_base - (precio_base * PORCENTAJE_DESCUENTO)
+    return precio_base
+ 
+ 
+# ======================================================
+# Función: Formatear un valor como moneda
+# ======================================================
+def formatear_precio(valor):
+    """Retorna el valor con formato $12.345 (separador de miles con punto)."""
+    return "$" + f"{valor:,.0f}".replace(",", ".")
+ 
+ 
+# ======================================================
+# Datos iniciales - Matriz con el menú del restaurante
+# Formato: [Nombre del producto, Categoría, Precio base]
+# ======================================================
+menu = [
+    ["Bandeja paisa",       "Platos fuertes", 32000],
+    ["Churrasco",           "Platos fuertes", 38000],
+    ["Pollo a la plancha",  "Platos fuertes", 18000],
+    ["Ensalada César",      "Entradas",       15000],
+    ["Sopa de mondongo",    "Sopas",          22000],
+    ["Limonada de coco",    "Bebidas",         9000],
+    ["Tres leches",         "Postres",        12000],
+]
+ 
+# ======================================================
+# Procesamiento y generación de reporte
+# ======================================================
+ANCHO = 88
+ 
+print("=" * ANCHO)
+print(" MENÚ DEL RESTAURANTE - REPORTE DE PROMOCIONES")
+print(f" Promoción: {int(PORCENTAJE_DESCUENTO * 100)} % en '{CATEGORIA_OBJETIVO}' "
+      f"con precio base mayor a {formatear_precio(UMBRAL_PRECIO)}")
+print("=" * ANCHO)
+print(f"{'Producto':<22} | {'Categoría':<15} | {'Precio base':>12} | "
+      f"{'Precio final':>13} | {'Promoción':<9}")
+print("-" * ANCHO)
+ 
+total_base = 0
+total_final = 0
+productos_con_promocion = 0
+ 
+for producto in menu:
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+ 
+    precio_final = calcular_precio_final(categoria, precio_base)
+    aplica = "Sí" if precio_final < precio_base else "No"
+ 
+    if aplica == "Sí":
+        productos_con_promocion = productos_con_promocion + 1
+    total_base = total_base + precio_base
+    total_final = total_final + precio_final
+ 
+    print(f"{nombre:<22} | {categoria:<15} | {formatear_precio(precio_base):>12} | "
+          f"{formatear_precio(precio_final):>13} | {aplica:<9}")
+ 
+print("=" * ANCHO)
+print(f"Productos con promoción: {productos_con_promocion} de {len(menu)}")
+print(f"Ahorro total si se vendiera una unidad de cada uno: "
+      f"{formatear_precio(total_base - total_final)}")
+print("Proceso finalizado exitosamente.")
